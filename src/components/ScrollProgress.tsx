@@ -35,9 +35,9 @@ const ScrollProgress = () => {
         position: "fixed",
         top: 0,
         left: 0,
-        height: "3px",
-        background: "linear-gradient(90deg, #14b8a6, #5eead4)",
-        boxShadow: "0 0 12px rgba(94, 234, 212, 0.8)",
+        height: "2px",
+        background: "linear-gradient(90deg, #f06a4f, #e6b84f)",
+        boxShadow: "0 0 8px rgba(240, 106, 79, 0.6)",
         zIndex: 10000,
         width: "0%",
         pointerEvents: "none"

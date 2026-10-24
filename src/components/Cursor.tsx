@@ -5,6 +5,10 @@ import gsap from "gsap";
 const Cursor = () => {
   const cursorRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     let hover = false;
     const cursor = cursorRef.current!;
     const mousePos = { x: 0, y: 0 };
@@ -13,7 +17,8 @@ const Cursor = () => {
       mousePos.x = e.clientX;
       mousePos.y = e.clientY;
     });
-    requestAnimationFrame(function loop() {
+    let animationFrame = 0;
+    const loop = () => {
       if (!hover) {
         const delay = 6;
         cursorPos.x += (mousePos.x - cursorPos.x) / delay;
@@ -21,8 +26,9 @@ const Cursor = () => {
         gsap.to(cursor, { x: cursorPos.x, y: cursorPos.y, duration: 0.1 });
         // cursor.style.transform = `translate(${cursorPos.x}px, ${cursorPos.y}px)`;
       }
-      requestAnimationFrame(loop);
-    });
+      animationFrame = requestAnimationFrame(loop);
+    };
+    loop();
     document.querySelectorAll("[data-cursor]").forEach((item) => {
       const element = item as HTMLElement;
       element.addEventListener("mouseover", (e: MouseEvent) => {
@@ -46,6 +52,8 @@ const Cursor = () => {
         hover = false;
       });
     });
+
+    return () => cancelAnimationFrame(animationFrame);
   }, []);
 
   return <div className="cursor-main" ref={cursorRef}></div>;
