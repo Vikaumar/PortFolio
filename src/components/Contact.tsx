@@ -6,9 +6,13 @@ const Contact = () => {
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
+        <p className="section-kicker">NEXT ISSUE / YOUR PROJECT</p>
         <h3 className="contact-heading">
           Let's <span>Talk</span>
         </h3>
+        <a className="contact-email-cta" href="mailto:vikas11ku22@gmail.com">
+          vikas11ku22@gmail.com <MdArrowOutward />
+        </a>
         <div className="contact-divider"></div>
         <div className="contact-flex">
           <div className="contact-box glass-panel">
@@ -27,6 +31,7 @@ const Contact = () => {
               <a
                 href="https://github.com/Vikaumar"
                 target="_blank"
+                rel="noreferrer"
                 data-cursor="disable"
                 className="contact-social"
               >
@@ -37,6 +42,7 @@ const Contact = () => {
               <a
                 href="https://www.linkedin.com/in/vikas-kumar-iiitk"
                 target="_blank"
+                rel="noreferrer"
                 data-cursor="disable"
                 className="contact-social"
               >
@@ -47,6 +53,7 @@ const Contact = () => {
               <a
                 href="https://leetcode.com/u/Vikas_Kumar11/"
                 target="_blank"
+                rel="noreferrer"
                 data-cursor="disable"
                 className="contact-social"
               >
@@ -57,6 +64,7 @@ const Contact = () => {
               <a
                 href="https://codeforces.com/profile/Vikassssssssss"
                 target="_blank"
+                rel="noreferrer"
                 data-cursor="disable"
                 className="contact-social"
               >
@@ -67,6 +75,7 @@ const Contact = () => {
               <a
                 href="https://www.codechef.com/users/vikumar_16"
                 target="_blank"
+                rel="noreferrer"
                 data-cursor="disable"
                 className="contact-social"
               >

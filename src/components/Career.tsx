@@ -4,15 +4,17 @@ const Career = () => {
   return (
     <div className="career-section section-container">
       <div className="career-container">
+        <p className="section-kicker">THE LONG GAME / 02</p>
         <h2>
-          My career <span>&</span>
-          <br /> experience
+          Education <span>&</span>
+          <br /> milestones
         </h2>
         <div className="career-info">
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          <div className="career-info-box">
+          <div className="career-info-box career-card career-card-blue">
+            <span className="career-card-index">01 / EDUCATION</span>
             <div className="career-info-in">
               <div className="career-role">
                 <h4>12th, Rajasthan Board of Secondary Education</h4>
@@ -24,7 +26,8 @@ const Career = () => {
               Completed higher secondary education with a percentage of 82.40%.
             </p>
           </div>
-          <div className="career-info-box">
+          <div className="career-info-box career-card career-card-yellow">
+            <span className="career-card-index">02 / CURRENT</span>
             <div className="career-info-in">
               <div className="career-role">
                 <h4>B.Tech in Computer Science and Engineering</h4>
@@ -36,7 +39,8 @@ const Career = () => {
               Pursuing Bachelor of Technology with a CGPA of 7.36 (Till 5th Sem). Core subjects: Data Structures, Operating Systems, DBMS.
             </p>
           </div>
-          <div className="career-info-box">
+          <div className="career-info-box career-card career-card-orange">
+            <span className="career-card-index">03 / MILESTONE</span>
             <div className="career-info-in">
               <div className="career-role">
                 <h4>National Champion</h4>
@@ -50,7 +54,10 @@ const Career = () => {
           </div>
         </div>
 
-        {/* Certifications */}
+        <div className="career-section-label">
+          <p className="section-kicker">CREDENTIALS / 03</p>
+          <p>Proof of practice, not just promises.</p>
+        </div>
         <h2 className="career-sub-heading">
           Certifications
         </h2>
@@ -58,10 +65,11 @@ const Career = () => {
           <a
             href="https://drive.google.com/file/d/1LTUdngu-Ur495BqwBkNxQVDCwM1n5vzy/view?usp=sharing"
             target="_blank"
+            rel="noreferrer"
             className="cert-card"
             data-cursor="disable"
           >
-            <div className="cert-icon">🤖</div>
+            <div className="cert-icon">01</div>
             <div className="cert-info">
               <h4>Artificial Intelligence</h4>
               <p>Simplilearn SkillUp</p>
@@ -71,10 +79,11 @@ const Career = () => {
           <a
             href="https://drive.google.com/file/d/1QINoc9cUtDm2jm0blXRHPjV821lhkOP0/view?usp=sharing"
             target="_blank"
+            rel="noreferrer"
             className="cert-card"
             data-cursor="disable"
           >
-            <div className="cert-icon">📊</div>
+            <div className="cert-icon">02</div>
             <div className="cert-info">
               <h4>Power BI: Dynamics of Data Analytics</h4>
               <p>RCAT & IIIT Kota</p>
@@ -84,10 +93,11 @@ const Career = () => {
           <a
             href="https://drive.google.com/file/d/1JmvijuQgjw9TesbLDoTDgGubJIUm1e6X/view?usp=sharing"
             target="_blank"
+            rel="noreferrer"
             className="cert-card"
             data-cursor="disable"
           >
-            <div className="cert-icon">🧠</div>
+            <div className="cert-icon">03</div>
             <div className="cert-info">
               <h4>OpenAI Academy × NxtWave Buildathon</h4>
               <p>Regional Buildathon — Rajasthan</p>

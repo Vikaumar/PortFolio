@@ -38,13 +38,16 @@
   margin-left: 200px;
   position: relative;
   display: none;
+  /* Ensure it doesn't overflow the viewport */
+  max-width: min(450px, calc(50vw - 20px));
+  overflow: visible;
 }
 .what-content {
-  width: 450px;
+  width: 100%;
+  max-width: 450px;
   height: 33%;
   min-height: 33%;
   transition: 0.5s;
-  /* border: 0.5px dashed rgba(255, 255, 255, 0.3); */
   position: relative;
   padding: 50px;
   box-sizing: border-box;
@@ -78,7 +81,7 @@
   letter-spacing: 1px;
   margin: 0px;
   font-size: 14px;
-  opacity: 0.3;
+  opacity: 0.5;
 }
 .what-content-in {
   opacity: 0;
@@ -108,7 +111,7 @@
   width: 10px;
   height: 10px;
   position: absolute;
-  border: 4px solid #fff;
+  border: 4px solid rgba(255, 255, 255, 0.5);
   opacity: 0;
   animation: whatCorners 0.2s 1 forwards;
   animation-delay: 0.5s;
@@ -148,7 +151,7 @@
   right: 20px;
   width: 25px;
   height: 25px;
-  border: 1px solid #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
 }
 .what-arrow::before {
   content: "";
@@ -156,8 +159,8 @@
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%) rotate(-45deg);
-  border-left: 1px solid #fff;
-  border-bottom: 1px solid #fff;
+  border-left: 1px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
   transition: 0.5s;
   width: 10px;
   height: 10px;
@@ -232,13 +235,56 @@
   flex-wrap: wrap;
 }
 .what-tags {
-  font-size: 13px;
-  font-weight: 400;
-  padding: 2px 7px;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid #ffffff50;
-  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
 }
+
+/* ── Card color themes ── */
+.what-content {
+  border: 0;
+}
+
+/* Card 1 - teal */
+.what-card-teal {
+  background: var(--cardTeal);
+  color: var(--inkColor);
+}
+
+/* Card 2 - yellow/gold */
+.what-card-yellow {
+  background: var(--cardYellow);
+  color: var(--inkColor);
+}
+
+/* Card 3 - orange-red */
+.what-card-orange {
+  background: var(--cardOrange);
+  color: var(--inkColor);
+}
+
+.what-content h3 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 48px;
+  letter-spacing: 0.02em;
+  color: var(--inkColor);
+}
+
+.what-content h4,
+.what-content h5,
+.what-content p {
+  color: var(--inkColor);
+}
+
+.what-tags {
+  background: rgba(0, 0, 0, 0.15);
+  border: 0;
+  color: var(--inkColor);
+  border-radius: 2px;
+}
+
 @media only screen and (max-width: 1600px) {
   .what-box h2 {
     margin-right: 18%;
@@ -250,13 +296,13 @@
   }
   .what-box-in {
     height: 700px;
+    max-width: min(400px, calc(50vw - 20px));
   }
   .what-content h3 {
     font-size: 28px;
   }
   .what-content {
     padding: 30px;
-    width: 400px;
   }
   .what-content p {
     font-size: 13px;
@@ -280,9 +326,6 @@
   .what-box-in {
     margin-left: 50px;
   }
-  .what-content {
-    width: 380px;
-  }
 }
 @media only screen and (max-width: 1024px) {
   .whatIDO {
@@ -293,10 +336,11 @@
   .what-box-in {
     height: 750px;
     margin-left: -50px;
+    max-width: min(500px, calc(50vw - 10px));
   }
   .what-content {
     padding: 50px;
-    width: 500px;
+    width: 100%;
   }
   .what-content p {
     font-size: 14px;
@@ -336,10 +380,12 @@
   }
   .what-content {
     width: 100%;
+    max-width: 100%;
   }
   .what-box-in {
     margin-left: 0px;
     height: 750px;
+    max-width: 100%;
   }
   .what-content h5,
   .what-content-flex {
@@ -385,6 +431,50 @@
   .what-box {
     max-width: calc(100% - 25px);
     margin: 0;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .whatIDO {
+    width: var(--cWidth);
+    padding: 40px 0 64px;
+  }
+
+  .what-box h2 {
+    font-size: clamp(48px, 16vw, 68px);
+    line-height: 0.9;
+    margin: 28px 0 44px;
+  }
+
+  .what-box:last-child {
+    height: 620px;
+  }
+
+  .what-box-in {
+    height: 620px;
+    width: 100%;
+  }
+
+  .what-content {
+    padding: 22px;
+  }
+
+  .what-noTouch:hover,
+  .what-content-active {
+    padding: 16px 22px;
+  }
+
+  .what-content h3 {
+    font-size: clamp(24px, 8vw, 34px);
+  }
+
+  .what-content p {
+    line-height: 1.4;
+  }
+
+  .what-border1 svg,
+  .what-border2 svg {
+    max-width: 100%;
   }
 }
 @media only screen and (min-width: 1950px) {
