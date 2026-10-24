@@ -1,0 +1,137 @@
+.techstack {
+  width: min(1300px, calc(100% - (var(--pageGutter) * 2)));
+  margin: 0 auto;
+  padding: clamp(80px, 11vw, 160px) 0;
+  position: relative;
+  overflow: visible;
+}
+
+.techstack-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 42px;
+  position: relative;
+  z-index: 2;
+  padding-top: 20px;
+}
+
+.techstack h2 {
+  width: auto;
+  padding: 0;
+  margin: 0;
+  font: clamp(58px, 8vw, 118px) / 0.85 "Bebas Neue", Impact, sans-serif;
+  text-align: left;
+  letter-spacing: 0.01em;
+  color: var(--cardTeal);
+  text-shadow: 5px 5px 0 var(--orangeColor);
+}
+
+.techstack h2 span {
+  color: var(--accentColor);
+}
+
+.techstack-intro {
+  max-width: 280px;
+  margin: 0 0 4px;
+  color: var(--mutedColor);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.techstack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.tech-card {
+  min-height: 330px;
+  padding: 22px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  color: var(--inkColor);
+  transition: transform 0.3s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-4px);
+}
+
+.tech-card-blue { background: var(--cardTeal); }
+.tech-card-orange { background: var(--cardYellow); }
+.tech-card-yellow { background: var(--cardOrange); }
+.tech-card-ink { background: var(--cardLight); }
+
+.tech-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tech-card h3 {
+  margin: auto 0 24px;
+  font: clamp(38px, 3.5vw, 58px) / 0.9 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tech-list span {
+  padding: 5px 8px 4px;
+  border: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .techstack-header {
+    display: block;
+  }
+
+  .techstack-intro {
+    margin-top: 24px;
+  }
+
+  .techstack-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .techstack {
+    width: var(--cWidth);
+  }
+
+  .techstack-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tech-card {
+    min-height: 260px;
+  }
+
+  .techstack {
+    padding: 72px 0;
+  }
+
+  .techstack h2 {
+    font-size: clamp(52px, 17vw, 78px);
+  }
+
+  .tech-card {
+    min-height: 230px;
+    padding: 18px;
+  }
+}

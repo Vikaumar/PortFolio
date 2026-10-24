@@ -2,15 +2,82 @@
 .work-section {
   position: relative;
   z-index: 1;
-  background-color: var(--backgroundColor);
-  padding: 80px 0;
+  background-color: transparent;
+  padding: clamp(72px, 9vw, 140px) 0;
+}
+
+/* Keep the compact card layout active on larger screens as well. */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--surfaceBorder);
+  background: var(--surfaceColor);
+}
+
+.project-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+}
+
+.project-image-wrapper {
+  order: -1;
+  margin: 0;
+}
+
+.project-image-placeholder,
+.project-image-wrapper .work-image img {
+  width: 100%;
+  height: clamp(150px, 16vw, 220px);
+  object-fit: contain;
+}
+
+.project-info {
+  display: block;
+}
+
+.project-details h4 {
+  margin: 0;
+  font-size: clamp(32px, 3.5vw, 48px);
+}
+
+.project-category {
+  margin: 5px 0 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.project-description {
+  color: var(--mutedColor);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 12px 0 0;
+}
+
+.project-links {
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .work-section h2 {
-  font-size: 70px;
+  font-size: clamp(44px, 5vw, 72px);
   font-weight: 500;
   margin-top: 0;
-  margin-bottom: 50px;
+  margin-bottom: clamp(28px, 4vw, 52px);
+  letter-spacing: -0.04em;
 }
 
 .work-section h2>span {
@@ -19,6 +86,14 @@
 
 .work-container {
   margin: auto;
+}
+
+.section-kicker {
+  margin: 0 0 12px;
+  color: var(--accentColor);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
 }
 
 /* ── Carousel ── */
@@ -30,8 +105,8 @@
 .carousel-track-container {
   overflow: hidden;
   width: 100%;
-  border-top: 1px solid #363636;
-  border-bottom: 1px solid #363636;
+  border-top: 1px solid var(--surfaceBorder);
+  border-bottom: 1px solid var(--surfaceBorder);
 }
 
 .carousel-track {
@@ -44,20 +119,33 @@
   min-width: 100%;
   flex-shrink: 0;
   box-sizing: border-box;
-  padding: 50px 0;
+  padding: clamp(30px, 5vw, 64px) 0;
 }
 
 .carousel-content {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 60px;
+  gap: clamp(28px, 5vw, 72px);
   width: 100%;
+}
+
+.project-ribbon {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  padding: 7px 12px 5px;
+  background: var(--accentColor);
+  color: var(--inkColor);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 
 .carousel-info {
   flex: 1;
   display: flex;
-  gap: 30px;
+  gap: clamp(16px, 2.5vw, 32px);
   align-items: flex-start;
 }
 
@@ -76,14 +164,14 @@
 }
 
 .carousel-details h4 {
-  font-size: 28px;
-  font-weight: 500;
+  font: clamp(40px, 5vw, 72px) / 0.85 "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
   margin: 0;
 }
 
 .carousel-category {
   font-weight: 200;
-  color: #adacac;
+  color: var(--mutedColor);
   margin: 0;
   font-size: 16px;
 }
@@ -108,35 +196,40 @@
 }
 
 .carousel-github-link {
-  display: inline-block;
-  margin-top: 16px;
-  padding: 8px 18px;
+  display: inline-flex;
+  margin-top: 18px;
+  min-height: 40px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
   font-size: 14px;
   font-weight: 400;
   color: var(--accentColor);
   border: 1px solid var(--accentColor);
-  border-radius: 6px;
+  border-radius: 2px;
   text-decoration: none;
   transition: all 0.3s ease;
   letter-spacing: 0.5px;
 }
 
 .carousel-github-link:hover {
-  background: rgba(94, 234, 212, 0.12);
-  box-shadow: 0 0 12px rgba(94, 234, 212, 0.2);
+  background: var(--accentColor);
+  color: var(--backgroundColor);
+  box-shadow: none;
 }
 
 .carousel-live-link {
-  margin-left: 10px;
+  margin-left: 8px;
   background: var(--accentColor);
-  color: #0a0e17;
+  color: var(--backgroundColor);
   font-weight: 600;
   border-color: var(--accentColor);
 }
 .carousel-live-link:hover {
-  color: #0a0e17;
+  color: var(--backgroundColor);
   background: #7df5e2;
-  box-shadow: 0 0 16px rgba(94, 234, 212, 0.4);
+  box-shadow: none;
 }
 
 .carousel-image-wrapper {
@@ -150,19 +243,18 @@
   width: 100%;
   max-width: 450px;
   height: 280px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-radius: 2px;
+  background: rgba(255,255,255,0.04);
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(94, 234, 212, 0.15);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--surfaceBorder);
+  box-shadow: none;
 }
 
 .carousel-image-placeholder span {
-  font-size: 22px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.5);
+  font: 52px/0.9 "Bebas Neue", Impact, sans-serif;
+  color: var(--mutedColor);
   letter-spacing: 2px;
 }
 
@@ -172,12 +264,12 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  border: 1px solid var(--surfaceBorder);
   color: #eae5ec;
   width: 50px;
   height: 50px;
-  border-radius: 50%;
+  border-radius: 2px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,10 +280,11 @@
 }
 
 .carousel-arrow:hover {
-  background: rgba(94, 234, 212, 0.15);
+  background: var(--accentColor);
   border-color: var(--accentColor);
   color: var(--accentColor);
-  box-shadow: 0 0 20px rgba(94, 234, 212, 0.15);
+  box-shadow: none;
+  color: var(--backgroundColor);
 }
 
 .carousel-arrow-left {
@@ -206,14 +299,14 @@
 .carousel-dots {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  margin-top: 35px;
+  gap: 10px;
+  margin-top: 28px;
 }
 
 .carousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
   border: 1px solid rgba(255, 255, 255, 0.3);
   background: transparent;
   cursor: pointer;
@@ -223,13 +316,13 @@
 
 .carousel-dot:hover {
   border-color: var(--accentColor);
-  background: rgba(94, 234, 212, 0.2);
+  background: var(--accentColor);
 }
 
 .carousel-dot-active {
   background: var(--accentColor);
   border-color: var(--accentColor);
-  box-shadow: 0 0 8px rgba(94, 234, 212, 0.4);
+  box-shadow: none;
 }
 
 /* ── Work Image (reused) ── */
@@ -358,6 +451,8 @@
 
   .carousel-info {
     width: 100%;
+    padding: 0 48px;
+    box-sizing: border-box;
   }
 
   .carousel-image-wrapper {
@@ -384,6 +479,176 @@
     padding: 50px 0;
   }
 
+  /* Projects are shown together so the section is scannable without controls. */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .project-card {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--surfaceBorder);
+    background: rgba(255, 255, 255, 0.025);
+    position: relative;
+  }
+
+  .project-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+  }
+
+  .project-card .project-ribbon {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .project-info {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .project-number h3 {
+    margin: 0;
+    color: var(--accentColor);
+    font: 36px/1 "Bebas Neue", Impact, sans-serif;
+    opacity: 0.7;
+  }
+
+  .project-details {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .project-details h4 {
+    margin: 0;
+    font: clamp(34px, 4vw, 52px)/0.88 "Bebas Neue", Impact, sans-serif;
+  }
+
+  .project-category {
+    color: var(--mutedColor);
+    font-size: 14px;
+    margin: 8px 0 0;
+  }
+
+  .project-tools {
+    margin-top: 18px;
+  }
+
+  .project-tools p {
+    color: var(--mutedColor);
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 6px 0 0;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .project-link {
+    display: inline-flex;
+    min-height: 36px;
+    padding: 0 12px;
+    align-items: center;
+    border: 1px solid var(--accentColor);
+    color: var(--accentColor);
+    font-size: 12px;
+  }
+
+  .project-live-link {
+    background: var(--accentColor);
+    color: var(--backgroundColor);
+  }
+
+  .project-image-wrapper {
+    margin-top: auto;
+  }
+
+  .project-image-placeholder,
+  .project-image-wrapper .work-image img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+  }
+
+  .project-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--surfaceBorder);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .project-image-placeholder span {
+    color: var(--mutedColor);
+    font: 42px/0.9 "Bebas Neue", Impact, sans-serif;
+  }
+
+  /* Compact project cards keep the image and essential actions visible at a glance. */
+  .project-card {
+    padding: 14px;
+    background: var(--surfaceColor);
+  }
+
+  .project-card-content {
+    gap: 14px;
+  }
+
+  .project-image-wrapper {
+    order: -1;
+    margin: 0;
+  }
+
+  .project-image-placeholder,
+  .project-image-wrapper .work-image img {
+    height: clamp(150px, 16vw, 220px);
+  }
+
+  .project-info {
+    display: block;
+  }
+
+  .project-details h4 {
+    font-size: clamp(32px, 3.5vw, 48px);
+  }
+
+  .project-category {
+    margin-top: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .project-description {
+    color: var(--mutedColor);
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 12px 0 0;
+    max-width: 38ch;
+  }
+
+  .project-links {
+    margin-top: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card {
+      padding: 20px;
+    }
+  }
+
   .work-section h2 {
     font-size: 40px;
     margin-bottom: 30px;
@@ -401,8 +666,23 @@
     gap: 20px;
   }
 
+  .carousel-info {
+    padding: 0 42px;
+  }
+
   .carousel-slide {
     padding: 30px 0;
+  }
+
+  @media only screen and (max-width: 520px) {
+    .carousel-info {
+      padding: 0 34px;
+    }
+
+    .carousel-live-link {
+      margin-left: 0;
+      margin-top: 8px;
+    }
   }
 
   .work-image img {
