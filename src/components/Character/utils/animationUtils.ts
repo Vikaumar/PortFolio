@@ -5,14 +5,15 @@ import { eyebrowBoneNames, typingBoneNames } from "../../../data/boneData";
 const setAnimations = (gltf: GLTF) => {
   let character = gltf.scene;
   let mixer = new THREE.AnimationMixer(character);
-  if (gltf.animations) {
-    const introClip = gltf.animations.find(
-      (clip) => clip.name === "introAnimation"
-    );
-    const introAction = mixer.clipAction(introClip!);
+  const introClip = gltf.animations?.find(
+    (clip) => clip.name === "introAnimation"
+  );
+  const introAction = introClip ? mixer.clipAction(introClip) : null;
+  if (introAction) {
     introAction.setLoop(THREE.LoopOnce, 1);
     introAction.clampWhenFinished = true;
-    introAction.play();
+    introAction.reset();
+    introAction.paused = true;
     const clipNames = ["key1", "key2", "key5", "key6"];
     clipNames.forEach((name) => {
       const clip = THREE.AnimationClip.findByName(gltf.animations, name);
@@ -20,12 +21,12 @@ const setAnimations = (gltf: GLTF) => {
         const action = mixer?.clipAction(clip);
         action!.play();
         action!.timeScale = 1.2;
+        action!.setEffectiveWeight(0.35);
       } else {
         console.error(`Animation "${name}" not found`);
       }
     });
-    let typingAction: THREE.AnimationAction | null = null;
-    typingAction = createBoneAction(gltf, mixer, "typing", typingBoneNames);
+    const typingAction = createBoneAction(gltf, mixer, "typing", typingBoneNames);
     if (typingAction) {
       typingAction.enabled = true;
       typingAction.play();
@@ -33,16 +34,20 @@ const setAnimations = (gltf: GLTF) => {
     }
   }
   function startIntro() {
-    const introClip = gltf.animations.find(
-      (clip) => clip.name === "introAnimation"
-    );
-    const introAction = mixer.clipAction(introClip!);
-    introAction.clampWhenFinished = true;
-    introAction.reset().play();
+    if (!introAction) return;
+    introAction.paused = false;
+    introAction.reset();
+    introAction.timeScale = 2.2;
+    introAction.play();
     setTimeout(() => {
       const blink = gltf.animations.find((clip) => clip.name === "Blink");
-      mixer.clipAction(blink!).play().fadeIn(0.5);
+      if (blink) mixer.clipAction(blink).play().fadeIn(0.5);
     }, 2500);
+  }
+  function resetIntro() {
+    if (!introAction) return;
+    introAction.reset();
+    introAction.paused = true;
   }
   function hover(gltf: GLTF, hoverDiv: HTMLDivElement) {
     let eyeBrowUpAction = createBoneAction(
@@ -80,7 +85,7 @@ const setAnimations = (gltf: GLTF) => {
       hoverDiv.removeEventListener("mouseleave", onLeaveFace);
     };
   }
-  return { mixer, startIntro, hover };
+  return { mixer, startIntro, resetIntro, hover, introAction };
 };
 
 const createBoneAction = (

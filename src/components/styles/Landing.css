@@ -4,6 +4,63 @@
   margin: auto;
   position: relative;
   height: var(--vh);
+  overflow: visible;
+}
+
+.retro-ticker {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  background: var(--accentColor);
+  color: var(--inkColor);
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(24px, 3vw, 42px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  z-index: 13;
+}
+
+.retro-ticker div {
+  width: max-content;
+  padding: 9px 0 6px;
+  animation: ticker 28s linear infinite;
+}
+
+.retro-ticker span {
+  color: var(--orangeColor);
+  margin: 0 20px;
+}
+
+.retro-ticker-top {
+  top: clamp(65px, 8.5vh, 90px);
+  transform: rotate(-1deg) scale(1.02);
+}
+
+.hero-issue {
+  position: absolute;
+  top: 19%;
+  right: var(--pageGutter);
+  z-index: 14;
+  display: grid;
+  gap: 2px;
+  color: var(--mutedColor);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: right;
+}
+
+.hero-issue strong {
+  margin-right: -4px;
+  color: var(--accentColor);
+  font: 72px/0.75 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-35%); }
 }
 
 .landing-container {
@@ -12,6 +69,8 @@
   height: 100%;
   position: relative;
   max-width: var(--cMaxWidth);
+  display: grid;
+  place-items: center;
 }
 
 .landing-circle1 {
@@ -21,9 +80,11 @@
   position: fixed;
   width: 300px;
   height: 300px;
-  background-color: #22d3ee;
-  box-shadow: inset -50px 40px 50px rgba(0, 180, 180, 0.6);
-  filter: blur(60px);
+  background-color: var(--accentColor);
+  box-shadow: none;
+  filter: blur(100px);
+  opacity: 0.12;
+  display: none;
   border-radius: 50%;
   animation: loadingCircle 5s linear infinite;
 }
@@ -32,14 +93,19 @@
   position: fixed;
   top: 0;
   width: 100%;
-  height: 130px;
-  background-image: linear-gradient(0deg,
-      transparent,
-      var(--backgroundColor) 70%);
+  height: 90px;
+  background: rgba(14, 19, 26, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   pointer-events: none;
-  z-index: 12;
+  z-index: 9990;
   opacity: 0;
+  transition: opacity 0.3s ease;
   left: 0;
+}
+
+.nav-fade-active {
+  opacity: 1;
 }
 
 @keyframes loadingCircle {
@@ -61,9 +127,11 @@
   display: none;
   width: 300px;
   height: 300px;
-  background-color: #22d3ee;
-  box-shadow: inset -50px 40px 50px rgba(0, 180, 180, 0.6);
-  filter: blur(50px);
+  background-color: var(--accentColor);
+  box-shadow: none;
+  filter: blur(100px);
+  opacity: 0.1;
+  display: none;
   border-radius: 50%;
   animation: loadingCircle2 5s linear infinite;
 }
@@ -94,9 +162,9 @@
   width: 400px;
   height: 400px;
   z-index: 1;
-  background-color: #22d3ee;
+  background-color: var(--accentColor);
   transform: translate(-50%, 36%) scaleX(1.4);
-  box-shadow: inset 66px 35px 85px 0px rgba(0, 180, 180, 0.65);
+  box-shadow: none;
   filter: blur(50px);
   border-radius: 50%;
   top: 50%;
@@ -114,9 +182,13 @@
   transform: translateX(-50%);
   width: 100%;
   left: 50%;
-  z-index: 0;
-  bottom: 50px;
+  z-index: 2;
+  bottom: 0;
   pointer-events: inherit;
+}
+
+.character-container {
+  position: relative;
 }
 
 .character-model::after {
@@ -178,18 +250,22 @@
 .landing-intro h2 {
   margin: 0;
   color: var(--accentColor);
-  font-size: 22px;
-  font-weight: 300;
-  letter-spacing: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .landing-intro h1 {
   margin: 0;
-  letter-spacing: 2px;
-  font-size: 28px;
-  line-height: 28px;
-  font-weight: 500;
-  font-family: "Geist", sans-serif;
+  letter-spacing: -0.06em;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 0.9;
+  font-weight: 650;
+  font-family: "Bebas Neue", Impact, sans-serif;
+  color: var(--cardTeal);
+  -webkit-text-stroke: 1px var(--cardTeal);
+  text-shadow: 4px 4px 0 var(--orangeColor);
 }
 
 /* .landing-intro h1 span {
@@ -205,7 +281,7 @@
 }
 
 .typewriter-text {
-  text-shadow: 0 0 20px rgba(94, 234, 212, 0.4);
+  text-shadow: none;
 }
 
 @keyframes blink {
@@ -223,9 +299,9 @@
 }
 
 .landing-info h3 {
-  font-size: 22px;
-  letter-spacing: 2px;
-  font-weight: 300;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  font-weight: 500;
   color: var(--accentColor);
   margin: 0;
 }
@@ -235,14 +311,14 @@
   margin-top: -20px;
   margin-left: 20px;
   font-family: "Geist", sans-serif;
-  font-weight: 600;
-  font-size: 32px;
-  line-height: 40px;
+  font-weight: 500;
+  font-size: clamp(28px, 3.5vw, 54px);
+  line-height: 0.95;
   position: relative;
   display: flex;
   flex-wrap: nowrap;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: -0.05em;
 }
 
 .landing-h2-info-1 {
@@ -250,20 +326,17 @@
   top: 0;
 }
 
-h2.landing-info-h2 {
-  color: #14b8a6;
-  font-size: 42px;
-  width: 120%;
+.landing-info h2.landing-info-h2 {
+  color: var(--accentColor);
+  text-shadow: 3px 3px 0 var(--orangeColor);
+  font-size: clamp(22px, 3.2vw, 48px);
+  width: 100%;
   margin: 0;
   font-family: "Geist", sans-serif;
-  font-weight: 600;
+  font-weight: 650;
   position: relative;
   margin-left: -5px;
-}
-
-.landing-h2-2 {
-  position: absolute;
-  top: 0;
+  z-index: 20;
 }
 
 .landing-info-h2::after {
@@ -272,18 +345,172 @@ h2.landing-info-h2 {
   width: 100%;
   height: 120%;
   z-index: 3;
-  background-image: linear-gradient(0deg,
-      var(--backgroundColor) 40%,
-      rgba(0, 0, 0, 0) 110%);
+  background-image: linear-gradient(0deg, var(--backgroundColor) 40%, transparent 110%);
   top: 0;
   left: 0;
+  pointer-events: none;
+}
+
+.role-track {
+  display: block;
+  position: relative;
+  height: 1.8em;
+  width: 100%;
+  max-width: 15ch;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.role-track > span {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  white-space: normal;
+  line-height: 0.9;
+  z-index: 4;
+  opacity: 0;
+  animation: roleCycle 16s infinite;
+}
+
+.role-track > span:nth-child(1) { animation-delay: 0s; }
+.role-track > span:nth-child(2) { animation-delay: 4s; }
+.role-track > span:nth-child(3) { animation-delay: 8s; }
+.role-track > span:nth-child(4) { animation-delay: 12s; }
+
+@keyframes roleCycle {
+  0%, 20% { opacity: 1; transform: translateY(0); }
+  25%, 100% { opacity: 0; transform: translateY(-1.8em); }
+}
+
+.landing-stamp {
+  position: absolute;
+  right: 6%;
+  bottom: 18%;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 2px solid var(--accentColor);
+  border-radius: 50%;
+  color: var(--accentColor);
+  font-size: 9px;
+  line-height: 1;
+  text-align: center;
+  transform: rotate(12deg);
+  z-index: 12;
+}
+
+.landing-stamp strong {
+  font: 28px/0.8 "Bebas Neue", Impact, sans-serif;
+}
+
+.landing-caption {
+  position: absolute;
+  bottom: 16px;
+  left: var(--pageGutter);
+  right: var(--pageGutter);
+  z-index: 14;
+  display: flex;
+  justify-content: space-between;
+  color: var(--mutedColor);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.landing-caption span { color: var(--accentColor); }
+
+.landing-section::after {
+  content: "SCROLL / SCROLL / SCROLL / SCROLL / SCROLL / SCROLL /";
+  position: absolute;
+  left: -30px;
+  bottom: 42%;
+  z-index: 12;
+  color: var(--orangeColor);
+  font: 12px/1 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.16em;
+  transform: rotate(-90deg);
+  transform-origin: left center;
+  opacity: 0.8;
+}
+
+@media screen and (max-width: 900px) {
+  .landing-stamp { right: 8%; bottom: 25%; width: 72px; height: 72px; }
+  .hero-issue { top: 16%; }
+  .hero-issue strong { font-size: 52px; }
+  .landing-caption { font-size: 8px; }
+  .landing-caption span { display: none; }
+  .landing-section::after { display: none; }
+  .landing-info {
+    top: 52%;
+    right: 1.5%;
+    bottom: auto;
+    left: auto;
+    width: 42%;
+    transform: translateY(-50%);
+    z-index: 20;
+  }
+
+  .landing-info h3 {
+    font-size: clamp(14px, 3.2vw, 20px);
+  }
+
+  .landing-info h2.landing-info-h2 {
+    width: 100%;
+    font-size: clamp(22px, 5.5vw, 42px);
+  }
+
+  .role-track {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .landing-section {
+    min-height: 100svh;
+  }
+
+  .character-model {
+    height: 72svh;
+  }
+
+  .landing-info {
+    top: 54%;
+    right: 2%;
+    width: 45%;
+  }
+
+  .landing-info h2.landing-info-h2 {
+    font-size: clamp(18px, 5.4vw, 28px);
+    line-height: 0.95;
+  }
+
+  .role-track {
+    height: 1.9em;
+  }
+
+  .hero-issue {
+    right: 16px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .landing-info {
+    width: 43%;
+  }
+
+  .landing-info h2.landing-info-h2 {
+    font-size: 17px;
+  }
+
+  .landing-intro {
+    left: 16px;
+  }
 }
 
 @media screen and (min-width: 500px) {
-  .landing-circle2 {
-    display: block;
-  }
-
   .character-model {
     z-index: 0;
   }
@@ -307,7 +534,7 @@ h2.landing-info-h2 {
   }
 
   h2.landing-info-h2 {
-    font-size: 38px;
+    font-size: clamp(24px, 7vw, 38px);
   }
 }
 
@@ -335,16 +562,23 @@ h2.landing-info-h2 {
   }
 
   h2.landing-info-h2 {
-    font-size: 55px;
+    font-size: clamp(28px, 3.2vw, 48px);
   }
 }
 
-@media screen and (min-width: 1025px) {
-  .character-model {
-    height: 100vh;
-    bottom: 0;
-    z-index: 11;
+@media screen and (min-width: 768px) {
+  .character-container {
     position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .character-model {
+    height: 100%;
+    bottom: 0;
+    z-index: 2;
+    position: absolute;
   }
 
   .character-model::after,
@@ -355,18 +589,23 @@ h2.landing-info-h2 {
   .landing-intro {
     top: 50%;
     left: auto;
-    right: 66%;
+    right: auto;
+    left: 5%;
+    width: min(300px, 25%);
     transform: translate(0%, -50%);
   }
 
   .landing-info {
     bottom: auto;
     top: 51%;
-    z-index: inherit;
+    z-index: 20;
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 66%;
+    left: auto;
+    right: 1.5%;
+    width: min(460px, 31%);
+    z-index: 30;
   }
 }
 
@@ -374,18 +613,22 @@ h2.landing-info-h2 {
   .landing-intro {
     top: 50%;
     left: auto;
-    right: 70%;
+    left: 6%;
+    right: auto;
+    width: 300px;
     transform: translate(0%, -50%);
   }
 
   .landing-info {
     bottom: auto;
     top: 51%;
-    z-index: inherit;
+    z-index: 20;
     text-align: left;
     transform: translate(0%, -50%);
     right: auto;
-    left: 70%;
+    left: auto;
+    right: 2%;
+    width: min(480px, 31vw);
   }
 }
 
