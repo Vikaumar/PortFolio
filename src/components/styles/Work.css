@@ -1,4 +1,4 @@
-/* ── Work Section ── */
+/* ── Work Section — Print / Editorial Poster Cards matching Career & TechStack ── */
 .work-section {
   position: relative;
   z-index: 1;
@@ -6,86 +6,9 @@
   padding: clamp(72px, 9vw, 140px) 0;
 }
 
-/* Keep the compact card layout active on larger screens as well. */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.project-card {
-  min-width: 0;
-  padding: 14px;
-  border: 1px solid var(--surfaceBorder);
-  background: var(--surfaceColor);
-}
-
-.project-card-content {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  height: 100%;
-}
-
-.project-image-wrapper {
-  order: -1;
-  margin: 0;
-}
-
-.project-image-placeholder,
-.project-image-wrapper .work-image img {
-  width: 100%;
-  height: clamp(150px, 16vw, 220px);
-  object-fit: contain;
-}
-
-.project-info {
-  display: block;
-}
-
-.project-details h4 {
-  margin: 0;
-  font-size: clamp(32px, 3.5vw, 48px);
-}
-
-.project-category {
-  margin: 5px 0 0;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.project-description {
-  color: var(--mutedColor);
-  font-size: 13px;
-  line-height: 1.45;
-  margin: 12px 0 0;
-}
-
-.project-links {
-  margin-top: 14px;
-}
-
-@media (max-width: 640px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.work-section h2 {
-  font-size: clamp(44px, 5vw, 72px);
-  font-weight: 500;
-  margin-top: 0;
-  margin-bottom: clamp(28px, 4vw, 52px);
-  letter-spacing: -0.04em;
-}
-
-.work-section h2>span {
-  color: var(--accentColor);
-}
-
 .work-container {
-  margin: auto;
+  width: min(1300px, calc(100% - (var(--pageGutter) * 2)));
+  margin: 0 auto;
 }
 
 .section-kicker {
@@ -96,236 +19,494 @@
   letter-spacing: 0.16em;
 }
 
-/* ── Carousel ── */
-.carousel-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-.carousel-track-container {
-  overflow: hidden;
-  width: 100%;
-  border-top: 1px solid var(--surfaceBorder);
-  border-bottom: 1px solid var(--surfaceBorder);
-}
-
-.carousel-track {
+.work-header-row {
   display: flex;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: clamp(28px, 4vw, 48px);
 }
 
-.carousel-slide {
-  min-width: 100%;
-  flex-shrink: 0;
-  box-sizing: border-box;
-  padding: clamp(30px, 5vw, 64px) 0;
+.work-section h2 {
+  margin: 0;
+  font: clamp(56px, 7.5vw, 108px) / 0.86 "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--cardTeal);
+  text-shadow: 5px 5px 0 var(--orangeColor);
 }
 
-.carousel-content {
-  position: relative;
+.work-view-toggle {
+  display: inline-flex;
+  border: 1px solid rgba(243, 240, 232, 0.28);
+  margin-bottom: 6px;
+}
+
+.work-view-toggle button {
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-right: 1px solid rgba(243, 240, 232, 0.28);
+  background: transparent;
+  color: var(--mutedColor);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.work-view-toggle button:last-child {
+  border-right: 0;
+}
+
+.work-view-toggle button.is-active {
+  background: var(--cardLight);
+  color: var(--inkColor);
+}
+
+.work-section h2 > span {
+  color: var(--accentColor);
+}
+
+/* ── Cursor-Tracked Editorial Ledger ── */
+.ledger {
+  border-top: 1px solid var(--surfaceBorder);
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 56px minmax(180px, 1.5fr) minmax(140px, 1fr) 128px auto;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 14px;
+  border-bottom: 1px solid var(--surfaceBorder);
+  transition: opacity 0.22s ease, background-color 0.22s ease;
+}
+
+.ledger:hover .ledger-row {
+  opacity: 0.34;
+}
+
+.ledger .ledger-row:hover {
+  opacity: 1;
+  background: rgba(243, 240, 232, 0.035);
+}
+
+.ledger-num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--mutedColor);
+}
+
+.ledger-title-link {
+  font: clamp(30px, 3.3vw, 48px) / 0.9 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--cardLight);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.ledger-row:hover .ledger-title-link {
+  transform: translateX(10px);
+  color: var(--accentColor);
+}
+
+.ledger-cat {
+  font-size: 13px;
+  color: var(--mutedColor);
+}
+
+.ledger-metric {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--cardLight);
+  opacity: 0.78;
+}
+
+.ledger-actions {
   display: flex;
   align-items: center;
-  gap: clamp(28px, 5vw, 72px);
-  width: 100%;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
-.project-ribbon {
-  position: absolute;
-  top: -30px;
-  right: 0;
-  padding: 7px 12px 5px;
-  background: var(--accentColor);
+.ledger-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border: 1px solid rgba(243, 240, 232, 0.28);
+  background: transparent;
+  color: var(--cardLight);
+  font-size: 15px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ledger-icon-btn:hover {
+  background: var(--cardLight);
+  border-color: var(--cardLight);
   color: var(--inkColor);
+}
+
+.ledger-icon-btn--live {
+  background: var(--cardLight);
+  border-color: var(--cardLight);
+  color: var(--inkColor);
+}
+
+.ledger-icon-btn--live:hover {
+  background: var(--accentColor);
+  border-color: var(--accentColor);
+  color: var(--inkColor);
+}
+
+/* Floating Cursor Preview Box */
+.ledger-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 320px;
+  aspect-ratio: 19 / 10;
+  border: 1px solid var(--cardLight);
+  background: var(--inkColor);
+  box-shadow: 7px 7px 0 var(--accentColor);
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 0.18s ease;
+  overflow: hidden;
+}
+
+.ledger-preview.is-visible {
+  opacity: 1;
+}
+
+.ledger-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.ledger-preview-plate {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--inkColor);
+  color: var(--cardLight);
+}
+
+.ledger-preview-plate > span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--mutedColor);
+}
+
+.ledger-preview-plate > strong {
+  font: 32px/0.9 "Bebas Neue", Impact, sans-serif;
+  color: var(--cardYellow);
+}
+
+.ledger-preview-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(243, 240, 232, 0.2);
+}
+
+.ledger-preview-metrics b {
+  display: block;
+  font: 22px/0.95 "Bebas Neue", Impact, sans-serif;
+  color: var(--cardLight);
+}
+
+.ledger-preview-metrics small {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mutedColor);
+}
+
+/* ── Grid ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ── Poster Card Base ── */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  color: var(--inkColor);
+  border-radius: 0;
+  transition: transform 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Solid palette matching Career & TechStack */
+.project-tone-teal {
+  background: var(--cardTeal);
+}
+
+.project-tone-yellow {
+  background: var(--cardYellow);
+}
+
+.project-tone-orange {
+  background: var(--cardOrange);
+}
+
+.project-tone-cream {
+  background: var(--cardLight);
+}
+
+/* Editorial Top Bar */
+.project-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(14, 19, 26, 0.22);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--inkColor);
 }
 
-.carousel-info {
-  flex: 1;
-  display: flex;
-  gap: clamp(16px, 2.5vw, 32px);
-  align-items: flex-start;
+.project-card-top span:first-child {
+  flex-shrink: 0;
 }
 
-.carousel-number h3 {
-  font-size: 60px;
-  line-height: 1;
-  margin: 0;
-  font-weight: 600;
-  opacity: 0.3;
+.project-card-top span:last-child {
+  text-align: right;
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.carousel-details {
+/* ── Uniform Edge-to-Edge Screenshot Frame (19 / 10) ── */
+.project-image-wrapper {
+  width: 100%;
+  aspect-ratio: 19 / 10;
+  overflow: hidden;
+  border: 1px solid var(--inkColor);
+  border-radius: 0;
+  background: var(--cardLight);
+}
+
+.project-image-wrapper .work-image,
+.project-image-wrapper .work-image-in {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.project-image-wrapper .tilt-glare,
+.project-image-wrapper .work-link {
+  display: none;
+}
+
+.project-image-wrapper .work-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  object-position: top center;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ── Card Body ── */
+.project-card-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.carousel-details h4 {
-  font: clamp(40px, 5vw, 72px) / 0.85 "Bebas Neue", Impact, sans-serif;
-  font-weight: 400;
-  margin: 0;
-}
-
-.carousel-category {
-  font-weight: 200;
-  color: var(--mutedColor);
-  margin: 0;
-  font-size: 16px;
-}
-
-.carousel-tools {
-  margin-top: 16px;
-}
-
-.carousel-tools .tools-label {
-  font-size: 14px;
-  font-weight: 400;
-  opacity: 0.6;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.carousel-tools p {
-  font-weight: 200;
-  color: #adacac;
-  margin: 6px 0 0;
-  font-size: 15px;
-}
-
-.carousel-github-link {
-  display: inline-flex;
-  margin-top: 18px;
-  min-height: 40px;
-  padding: 0 16px;
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--accentColor);
-  border: 1px solid var(--accentColor);
-  border-radius: 2px;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  letter-spacing: 0.5px;
-}
-
-.carousel-github-link:hover {
-  background: var(--accentColor);
-  color: var(--backgroundColor);
-  box-shadow: none;
-}
-
-.carousel-live-link {
-  margin-left: 8px;
-  background: var(--accentColor);
-  color: var(--backgroundColor);
-  font-weight: 600;
-  border-color: var(--accentColor);
-}
-.carousel-live-link:hover {
-  color: var(--backgroundColor);
-  background: #7df5e2;
-  box-shadow: none;
-}
-
-.carousel-image-wrapper {
   flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  padding-top: 16px;
 }
 
-.carousel-image-placeholder {
-  width: 100%;
-  max-width: 450px;
-  height: 280px;
-  border-radius: 2px;
-  background: rgba(255,255,255,0.04);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--surfaceBorder);
-  box-shadow: none;
+.project-card h4 {
+  margin: 0;
+  font: clamp(32px, 2.8vw, 44px) / 0.9 "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--inkColor);
 }
 
-.carousel-image-placeholder span {
-  font: 52px/0.9 "Bebas Neue", Impact, sans-serif;
-  color: var(--mutedColor);
-  letter-spacing: 2px;
+.project-description {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--inkColor);
+  opacity: 0.8;
 }
 
-/* ── Navigation Arrows ── */
-.carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  background: transparent;
-  border: 1px solid var(--surfaceBorder);
-  color: #eae5ec;
-  width: 50px;
-  height: 50px;
-  border-radius: 2px;
+/* ── Footer & Monochrome Ink Action Buttons ── */
+.project-footer {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(8px);
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(14, 19, 26, 0.2);
 }
 
-.carousel-arrow:hover {
-  background: var(--accentColor);
-  border-color: var(--accentColor);
-  color: var(--accentColor);
-  box-shadow: none;
-  color: var(--backgroundColor);
+.project-card-body .project-footer {
+  margin-top: auto;
 }
 
-.carousel-arrow-left {
-  left: -70px;
+.project-card-body .project-description {
+  margin-bottom: 16px;
 }
 
-.carousel-arrow-right {
-  right: -70px;
+.project-meta {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--inkColor);
+  opacity: 0.62;
 }
 
-/* ── Dot Indicators ── */
-.carousel-dots {
+.project-links {
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 28px;
+  align-items: center;
+  gap: 6px;
 }
 
-.carousel-dot {
-  width: 8px;
-  height: 8px;
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  border: 1.5px solid var(--inkColor);
   border-radius: 0;
-  border: 1px solid rgba(255, 255, 255, 0.3);
   background: transparent;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  padding: 0;
+  color: var(--inkColor);
+  font-size: 15px;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.carousel-dot:hover {
-  border-color: var(--accentColor);
-  background: var(--accentColor);
+.project-link:hover {
+  background: var(--inkColor);
+  color: var(--cardLight);
 }
 
-.carousel-dot-active {
-  background: var(--accentColor);
-  border-color: var(--accentColor);
-  box-shadow: none;
+.project-live-link {
+  background: var(--inkColor);
+  color: var(--cardLight);
 }
 
-/* ── Work Image (reused) ── */
+.project-live-link:hover {
+  background: transparent;
+  color: var(--inkColor);
+}
+
+/* ── Editorial Metric Plate (matches exact 19 / 10 image frame) ── */
+.project-poster-plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 19 / 10;
+  padding: 16px;
+  border: 1px solid var(--inkColor);
+  background: var(--inkColor);
+  color: var(--cardLight);
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.project-poster-plate:hover {
+  background: #17202b;
+  color: var(--cardLight);
+}
+
+.poster-plate-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.poster-plate-stat {
+  display: flex;
+  flex-direction: column;
+  padding-right: 8px;
+  border-right: 1px solid rgba(243, 240, 232, 0.2);
+}
+
+.poster-plate-stat:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.poster-plate-stat strong {
+  font: clamp(28px, 2.6vw, 40px) / 0.9 "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--cardYellow);
+}
+
+.poster-plate-stat span {
+  margin-top: 4px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(243, 240, 232, 0.68);
+}
+
+.poster-plate-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(243, 240, 232, 0.18);
+}
+
+.poster-plate-tags span {
+  padding: 3px 6px 2px;
+  border: 1px solid rgba(243, 240, 232, 0.32);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cardLight);
+}
+
+/* ── Generic WorkImage defaults (outside project cards) ── */
 .work-image {
   display: flex;
   width: 100%;
@@ -342,350 +523,56 @@
   display: block;
 }
 
-.tilt-glare {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  border-radius: 10px;
-  background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.1) 25%, transparent 30%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  z-index: 2;
-}
-
-.tilt-image:hover .tilt-glare {
-  opacity: 1;
-}
-
-.work-link {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  background-color: var(--backgroundColor);
-  width: 50px;
-  border-radius: 50px;
-  height: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 25px;
-  box-shadow: 0px 0px 10px 0px rgba(255, 255, 255, 0.5),
-    inset 0px 0px 10px 0px #393939;
-  transition: 0.3s;
-  opacity: 0;
-}
-
-.work-image a:hover {
-  color: inherit;
-}
-
-.work-image a:hover .work-link {
-  opacity: 1;
-}
-
-.work-image video {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  background-color: #000;
-  object-fit: cover;
-}
-
-.work-image img {
-  width: 450px;
-  max-width: 100%;
-  height: 280px;
-  object-fit: contain;
-  border-radius: 10px;
-  background: #0d1117;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
 /* ── Responsive ── */
-@media only screen and (max-width: 1600px) {
-  .carousel-arrow-left {
-    left: -60px;
-  }
-
-  .carousel-arrow-right {
-    right: -60px;
-  }
-}
-
-@media only screen and (max-width: 1400px) {
-  .work-section h2 {
-    font-size: 50px;
-  }
-
-  .carousel-details h4 {
-    font-size: 22px;
-  }
-
-  .carousel-number h3 {
-    font-size: 45px;
-  }
-
-  .carousel-content {
-    gap: 40px;
-  }
-
-  .carousel-arrow-left {
-    left: 10px;
-  }
-
-  .carousel-arrow-right {
-    right: 10px;
-  }
-}
-
-@media only screen and (max-width: 1025px) {
-  .carousel-content {
-    flex-direction: column;
-    gap: 30px;
-  }
-
-  .carousel-info {
-    width: 100%;
-    padding: 0 48px;
-    box-sizing: border-box;
-  }
-
-  .carousel-image-wrapper {
-    width: 100%;
-  }
-
-  .carousel-arrow {
-    width: 40px;
-    height: 40px;
-    font-size: 18px;
-  }
-
-  .carousel-arrow-left {
-    left: 10px;
-  }
-
-  .carousel-arrow-right {
-    right: 10px;
-  }
-}
-
-@media only screen and (max-width: 900px) {
-  .work-section {
-    padding: 50px 0;
-  }
-
-  /* Projects are shown together so the section is scannable without controls. */
+@media only screen and (max-width: 1024px) {
   .projects-grid {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
   }
 
-  .project-card {
-    min-width: 0;
-    padding: 24px;
-    border: 1px solid var(--surfaceBorder);
-    background: rgba(255, 255, 255, 0.025);
-    position: relative;
+  .ledger-row {
+    grid-template-columns: 44px 1fr 120px auto;
   }
 
-  .project-card-content {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    height: 100%;
+  .ledger-cat {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .ledger-preview {
+    display: none;
   }
 
-  .project-card .project-ribbon {
-    position: static;
-    align-self: flex-start;
+  .ledger-row {
+    grid-template-columns: 36px 1fr auto;
+    gap: 12px;
+    padding: 16px 6px;
   }
 
-  .project-info {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
+  .ledger-metric {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 640px) {
+  .work-container {
+    width: var(--cWidth);
   }
 
-  .project-number h3 {
-    margin: 0;
-    color: var(--accentColor);
-    font: 36px/1 "Bebas Neue", Impact, sans-serif;
-    opacity: 0.7;
-  }
-
-  .project-details {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .project-details h4 {
-    margin: 0;
-    font: clamp(34px, 4vw, 52px)/0.88 "Bebas Neue", Impact, sans-serif;
-  }
-
-  .project-category {
-    color: var(--mutedColor);
-    font-size: 14px;
-    margin: 8px 0 0;
-  }
-
-  .project-tools {
-    margin-top: 18px;
-  }
-
-  .project-tools p {
-    color: var(--mutedColor);
-    font-size: 13px;
-    line-height: 1.4;
-    margin: 6px 0 0;
-  }
-
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 18px;
-  }
-
-  .project-link {
-    display: inline-flex;
-    min-height: 36px;
-    padding: 0 12px;
-    align-items: center;
-    border: 1px solid var(--accentColor);
-    color: var(--accentColor);
-    font-size: 12px;
-  }
-
-  .project-live-link {
-    background: var(--accentColor);
-    color: var(--backgroundColor);
-  }
-
-  .project-image-wrapper {
-    margin-top: auto;
-  }
-
-  .project-image-placeholder,
-  .project-image-wrapper .work-image img {
-    width: 100%;
-    height: 210px;
-    object-fit: contain;
-  }
-
-  .project-image-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--surfaceBorder);
-    background: rgba(255, 255, 255, 0.04);
-  }
-
-  .project-image-placeholder span {
-    color: var(--mutedColor);
-    font: 42px/0.9 "Bebas Neue", Impact, sans-serif;
-  }
-
-  /* Compact project cards keep the image and essential actions visible at a glance. */
-  .project-card {
-    padding: 14px;
-    background: var(--surfaceColor);
-  }
-
-  .project-card-content {
-    gap: 14px;
-  }
-
-  .project-image-wrapper {
-    order: -1;
-    margin: 0;
-  }
-
-  .project-image-placeholder,
-  .project-image-wrapper .work-image img {
-    height: clamp(150px, 16vw, 220px);
-  }
-
-  .project-info {
-    display: block;
-  }
-
-  .project-details h4 {
-    font-size: clamp(32px, 3.5vw, 48px);
-  }
-
-  .project-category {
-    margin-top: 5px;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .project-description {
-    color: var(--mutedColor);
-    font-size: 13px;
-    line-height: 1.45;
-    margin: 12px 0 0;
-    max-width: 38ch;
-  }
-
-  .project-links {
-    margin-top: 14px;
-  }
-
-  @media (max-width: 640px) {
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .project-card {
-      padding: 20px;
-    }
+  .work-section {
+    padding: 64px 0;
   }
 
   .work-section h2 {
-    font-size: 40px;
-    margin-bottom: 30px;
+    font-size: clamp(48px, 15vw, 72px);
+    text-shadow: 4px 4px 0 var(--orangeColor);
   }
 
-  .carousel-number h3 {
-    font-size: 35px;
+  .projects-grid {
+    grid-template-columns: 1fr;
   }
 
-  .carousel-details h4 {
-    font-size: 20px;
-  }
-
-  .carousel-content {
-    gap: 20px;
-  }
-
-  .carousel-info {
-    padding: 0 42px;
-  }
-
-  .carousel-slide {
-    padding: 30px 0;
-  }
-
-  @media only screen and (max-width: 520px) {
-    .carousel-info {
-      padding: 0 34px;
-    }
-
-    .carousel-live-link {
-      margin-left: 0;
-      margin-top: 8px;
-    }
-  }
-
-  .work-image img {
-    max-height: 250px;
+  .project-card {
+    padding: 16px;
   }
 }

@@ -11,6 +11,7 @@ import Work from "./Work";
 import setSplitText from "./utils/splitText";
 import ParticleBackground from "./ParticleBackground";
 import ScrollProgress from "./ScrollProgress";
+import CommandPalette from "./CommandPalette";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -31,6 +32,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <ScrollProgress />
       <ParticleBackground />
       <Cursor />
+      <CommandPalette />
       <Navbar />
       <SocialIcons />
       <div id="smooth-wrapper">

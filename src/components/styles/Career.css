@@ -519,3 +519,143 @@
     line-height: 0.95;
   }
 }
+
+/* ── Interactive Poster Card Deck ── */
+.deck-section {
+  margin-top: 24px;
+}
+
+.deck-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: 36px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.deck-stage {
+  position: relative;
+  height: 290px;
+  perspective: 1100px;
+  user-select: none;
+}
+
+.deck-card {
+  position: absolute;
+  inset: 0;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--inkColor);
+  border: 1px solid var(--inkColor);
+  cursor: grab;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  transform-origin: bottom center;
+}
+
+.deck-card:active {
+  cursor: grabbing;
+}
+
+.deck-tone-orange { background: var(--cardOrange); }
+.deck-tone-yellow { background: var(--cardYellow); }
+.deck-tone-teal { background: var(--cardTeal); }
+.deck-tone-cream { background: var(--cardLight); }
+
+.deck-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(14, 19, 26, 0.25);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.deck-card-body h3 {
+  margin: 0;
+  font: clamp(34px, 3.8vw, 52px) / 0.9 "Bebas Neue", Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--inkColor);
+}
+
+.deck-card-body p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--inkColor);
+  opacity: 0.84;
+  max-width: 46ch;
+}
+
+.deck-card-foot {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.deck-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.deck-counter {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accentColor);
+}
+
+.deck-controls-copy {
+  margin: 0;
+  color: var(--mutedColor);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.deck-nav-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.deck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--surfaceBorder);
+  background: transparent;
+  color: #f3f0e8;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.deck-btn:hover {
+  background: #f3f0e8;
+  border-color: #f3f0e8;
+  color: var(--inkColor);
+}
+
+@media only screen and (max-width: 900px) {
+  .deck-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .deck-stage {
+    height: 270px;
+  }
+}

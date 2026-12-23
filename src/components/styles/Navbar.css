@@ -49,10 +49,44 @@
   font-weight: 400;
   color: var(--mutedColor);
 }
+.navbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .navbar-title {
   font-weight: 650;
   font-size: 14px;
   letter-spacing: -0.05em;
+}
+
+.navbar-cmdk-btn {
+  display: none;
+  align-items: center;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid rgba(243, 240, 232, 0.24);
+  background: transparent;
+  color: var(--mutedColor);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-cmdk-btn:hover {
+  border-color: var(--cardLight);
+  color: var(--cardLight);
+}
+
+@media only screen and (min-width: 900px) {
+  .navbar-cmdk-btn {
+    display: inline-flex;
+  }
 }
 
 /* ── Hamburger Button ── */

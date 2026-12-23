@@ -102,9 +102,21 @@ const Navbar = () => {
   return (
     <>
       <div className={`header ${hasScrolled ? "header-scrolled" : ""}`}>
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          VK
-        </a>
+        <div className="navbar-left">
+          <a href="/#" className="navbar-title" data-cursor="disable">
+            VK
+          </a>
+          <button
+            type="button"
+            className="navbar-cmdk-btn"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-cmdk"))}
+            aria-label="Open command palette (Ctrl+K)"
+            title="Command Menu (Ctrl+K)"
+            data-cursor="disable"
+          >
+            Ctrl K
+          </button>
+        </div>
         <a
           href="mailto:vikas11ku22@gmail.com"
           className="navbar-connect"

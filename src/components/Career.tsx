@@ -1,4 +1,5 @@
 import "./styles/Career.css";
+import PosterDeck from "./PosterDeck";
 
 const Career = () => {
   return (
@@ -54,6 +55,8 @@ const Career = () => {
           </div>
         </div>
 
+        <PosterDeck />
+
         <div className="career-section-label">
           <p className="section-kicker">CREDENTIALS / 03</p>
           <p>Proof of practice, not just promises.</p>
@@ -63,7 +66,7 @@ const Career = () => {
         </h2>
         <div className="certifications-grid">
           <a
-            href="https://drive.google.com/file/d/1LTUdngu-Ur495BqwBkNxQVDCwM1n5vzy/view?usp=sharing"
+            href="https://drive.google.com/file/d/1oQuYkpuruVT_zopr1nTlrLWWoELhZsn-/view?usp=sharing"
             target="_blank"
             rel="noreferrer"
             className="cert-card"
@@ -71,13 +74,13 @@ const Career = () => {
           >
             <div className="cert-icon">01</div>
             <div className="cert-info">
-              <h4>Artificial Intelligence</h4>
-              <p>Simplilearn SkillUp</p>
-              <span className="cert-id">ID: 9093379</span>
+              <h4>Advanced Software Engineering</h4>
+              <p>Walmart Global Tech (Forage)</p>
+              <span className="cert-id">Jul 2026</span>
             </div>
           </a>
           <a
-            href="https://drive.google.com/file/d/1QINoc9cUtDm2jm0blXRHPjV821lhkOP0/view?usp=sharing"
+            href="https://drive.google.com/file/d/1LTUdngu-Ur495BqwBkNxQVDCwM1n5vzy/view?usp=sharing"
             target="_blank"
             rel="noreferrer"
             className="cert-card"
@@ -85,9 +88,9 @@ const Career = () => {
           >
             <div className="cert-icon">02</div>
             <div className="cert-info">
-              <h4>Power BI: Dynamics of Data Analytics</h4>
-              <p>RCAT & IIIT Kota</p>
-              <span className="cert-id">ID: 9263a2a3</span>
+              <h4>Artificial Intelligence</h4>
+              <p>Simplilearn SkillUp</p>
+              <span className="cert-id">ID: 9093379</span>
             </div>
           </a>
           <a

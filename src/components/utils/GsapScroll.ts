@@ -73,7 +73,12 @@ export function setCharTimeline(
         )
         .to(".landing-container", { opacity: 0, duration: 0.4 }, 0)
         .to(".landing-container", { y: "40%", duration: 0.8 }, 0)
-        .fromTo(".about-me", { y: "-50%" }, { y: "0%" }, 0);
+        .fromTo(
+          ".about-me",
+          { y: "-12%", autoAlpha: 0 },
+          { y: "0%", autoAlpha: 1, duration: 0.7, delay: 0.3 },
+          0
+        );
 
 
       tl2
@@ -129,6 +134,7 @@ export function setCharTimeline(
         .to(character.rotation, { x: -0.04, duration: 2, delay: 1 }, 0);
     }
   } else {
+    gsap.set(".about-me", { clearProps: "opacity,visibility,transform" });
     if (character) {
       const tM2 = gsap.timeline({
         scrollTrigger: {
@@ -222,11 +228,11 @@ export function setAllTimeline() {
   );
 
   gsap.fromTo(
-    ".projects-grid",
+    ".work-stage",
     { opacity: 0, y: 50 },
     {
       scrollTrigger: {
-        trigger: ".projects-grid",
+        trigger: ".work-stage",
         start: "top 85%",
       },
       opacity: 1,

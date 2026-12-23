@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
-import { useLoading } from "../../context/LoadingProvider";
+import { SHOW_LOADER, useLoadingProgress } from "../../context/LoadingProvider";
 import handleResize from "./utils/resizeUtils";
 import {
   handleMouseMove,
@@ -18,7 +18,7 @@ const Scene = () => {
   const canvasDiv = useRef<HTMLDivElement | null>(null);
   const hoverDivRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef(new THREE.Scene());
-  const { setLoading } = useLoading();
+  const setLoading = useLoadingProgress();
 
   const [character, setChar] = useState<THREE.Object3D | null>(null);
   useEffect(() => {
@@ -56,9 +56,21 @@ const Scene = () => {
       let progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
 
+      let onLoaderOpen: (() => void) | undefined;
+      let introFallbackTimer: number | undefined;
+      let hasStartedIntro = false;
+      const startCharacterIntro = () => {
+        if (hasStartedIntro) return;
+        hasStartedIntro = true;
+        light.turnOnLights();
+        animationsRef.current?.startIntro();
+      };
+      const animationsRef = { current: null as ReturnType<typeof setAnimations> | null };
+
       loadCharacter().then((gltf) => {
         if (gltf) {
           const animations = setAnimations(gltf);
+          animationsRef.current = animations;
           hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
           mixer = animations.mixer;
           let character = gltf.scene;
@@ -69,10 +81,16 @@ const Scene = () => {
           headBone = character.getObjectByName("spine006") || null;
           screenLight = character.getObjectByName("screenlight") || null;
           progress.loaded().then(() => {
-            setTimeout(() => {
-              light.turnOnLights();
-              animations.startIntro();
-            }, 2500);
+            if (!SHOW_LOADER) {
+              introFallbackTimer = window.setTimeout(startCharacterIntro, 250);
+              return;
+            }
+            onLoaderOpen = () => {
+              window.clearTimeout(introFallbackTimer);
+              startCharacterIntro();
+            };
+            window.addEventListener("portfolio-loader-open", onLoaderOpen, { once: true });
+            introFallbackTimer = window.setTimeout(startCharacterIntro, 2500);
           });
           window.addEventListener("resize", () =>
             handleResize(renderer, camera, canvasDiv, character)
@@ -133,6 +151,10 @@ const Scene = () => {
       animate();
       return () => {
         clearTimeout(debounce);
+        clearTimeout(introFallbackTimer);
+        if (onLoaderOpen) {
+          window.removeEventListener("portfolio-loader-open", onLoaderOpen);
+        }
         scene.clear();
         renderer.dispose();
         window.removeEventListener("resize", () =>

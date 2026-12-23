@@ -16,16 +16,38 @@ const technologyGroups = [
   {
     label: "Store",
     title: "Data & Cloud",
-    items: ["MongoDB", "PostgreSQL", "MySQL", "Redis", "Docker", "Git", "Render", "Vercel"],
+    items: ["MongoDB", "PostgreSQL", "MySQL", "ClickHouse", "Redis", "Docker", "Git", "Vercel"],
     color: "yellow",
   },
   {
     label: "Explore",
     title: "AI & Problem Solving",
-    items: ["OpenCV", "OpenAI API", "Gemini API", "Python", "C++", "Java", "DSA", "650+ LeetCode"],
+    items: ["OpenCV", "OpenAI API", "Gemini API", "Python", "C++", "Java", "DSA", "800+ LeetCode"],
     color: "ink",
   },
 ];
+
+const ribbonTokens = [
+  "JAVA",
+  "PYTHON",
+  "SPRING BOOT",
+  "REACT.JS",
+  "NODE.JS",
+  "DJANGO",
+  "FASTAPI",
+  "CLICKHOUSE",
+  "POSTGRESQL",
+  "MONGODB",
+  "OPENCV",
+  "DOCKER",
+  "KAFKA",
+];
+
+const cadencePattern = [
+  1, 2, 0, 3, 4, 2, 1, 3, 4, 2, 0, 2, 3, 4, 1, 2,
+  2, 4, 3, 1, 2, 4, 4, 2, 1, 3, 2, 4, 3, 1, 2, 3,
+];
+const cadenceCells = Array.from({ length: 64 }, (_, i) => cadencePattern[(i * 7 + (i % 5)) % cadencePattern.length]);
 
 const TechStack = () => {
   return (
@@ -58,6 +80,36 @@ const TechStack = () => {
             </div>
           </article>
         ))}
+      </div>
+
+      <div className="tech-ribbon" aria-label="Technology marquee">
+        <div className="tech-ribbon-track">
+          {[0, 1].map((dup) => (
+            <span className="tech-ribbon-group" key={dup} aria-hidden={dup === 1}>
+              {ribbonTokens.map((token) => (
+                <span className="tech-ribbon-item" key={`${dup}-${token}`}>
+                  {token} <i aria-hidden="true">✦</i>
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="cadence-panel">
+        <div className="cadence-header">
+          <span>PROBLEM SOLVING CADENCE // 800+ LEETCODE · 300+ GFG · 150+ CODECHEF</span>
+          <span>MAX RATING 1708 (CC) / 1567 (LC)</span>
+        </div>
+        <div className="cadence-grid" aria-label="Coding practice cadence matrix">
+          {cadenceCells.map((level, idx) => (
+            <span
+              key={idx}
+              className={`cadence-cell cadence-level-${level}`}
+              title={`${level * 3 + 1} problems solved`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

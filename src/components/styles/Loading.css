@@ -1,100 +1,60 @@
-.loading-screen {
+.loading-screen.l6-overlay {
   position: fixed;
   inset: 0;
   z-index: 999999999;
   display: grid;
   place-items: center;
   overflow: hidden;
-  color: var(--inkColor);
-  background: var(--cardTeal);
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  background: #0c1118;
+  transition: opacity 0.36s ease, transform 0.38s cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: opacity, transform;
 }
 
-.loading-screen::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.18;
-  background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(6, 44, 87, 0.2) 8px);
+.loading-screen.l6-overlay.loading-screen-exit {
+  opacity: 0;
+  transform: scale(1.05);
   pointer-events: none;
 }
 
-.loading-screen-exit {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.loading-header,
-.loading-footer,
-.loading-content {
+.l6-cross {
   position: absolute;
-  z-index: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--accentColor);
+  user-select: none;
 }
 
-.loading-header {
-  top: 28px;
-  left: var(--pageGutter);
-  right: var(--pageGutter);
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
+.l6-cross.tl { top: 24px; left: var(--pageGutter); }
+.l6-cross.tr { top: 24px; right: var(--pageGutter); }
+.l6-cross.bl { bottom: 24px; left: var(--pageGutter); }
+.l6-cross.br { bottom: 24px; right: var(--pageGutter); }
 
-.loader-meta {
-  color: var(--orangeColor);
-}
-
-.loading-content {
-  width: min(720px, calc(100% - 40px));
-}
-
-.loading-kicker {
-  margin-bottom: 12px;
-  color: var(--orangeColor);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.loading-word {
-  font: clamp(110px, 20vw, 260px) / 0.75 "Bebas Neue", Impact, sans-serif;
-  letter-spacing: 0.02em;
-}
-
-.loading-progress {
-  height: 8px;
-  margin-top: 24px;
-  background: rgba(6, 44, 87, 0.16);
-}
-
-.loading-progress span {
-  display: block;
-  height: 100%;
-  background: var(--orangeColor);
-  transition: width 0.12s linear;
-}
-
-.loading-status {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 10px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-
-.loading-footer {
-  right: var(--pageGutter);
-  bottom: 28px;
-  left: var(--pageGutter);
-  font-size: 10px;
+.l6-word {
+  position: relative;
+  font: clamp(72px, 14vw, 150px) / 0.85 "Bebas Neue", Impact, sans-serif;
   letter-spacing: 0.12em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 240, 232, 0.45);
+  user-select: none;
 }
 
-@media (max-width: 600px) {
-  .loader-meta { display: none; }
-  .loading-word { font-size: 32vw; }
-  .loading-footer { line-height: 1.4; }
+.l6-fill {
+  position: absolute;
+  inset: 0;
+  color: var(--cardLight);
+  -webkit-text-stroke: 0;
+  white-space: nowrap;
+  clip-path: inset(0 100% 0 0);
+  animation: l6-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: clip-path;
+}
+
+@keyframes l6-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
 }
